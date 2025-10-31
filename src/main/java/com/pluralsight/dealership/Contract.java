@@ -1,26 +1,26 @@
 package com.pluralsight.dealership;
 
 public abstract class Contract {
-    private String contract;
+    private String contractDate;
     private String name;
     private String email;
     private Vehicle vehicleSold;
     private double totalPrice;
     private double monthlyPayment;
 
-    public Contract(String contract, String name, String email, Vehicle vehicleSold) {
-        this.contract = contract;
+    public Contract(String contractDate, String name, String email, Vehicle vehicleSold) {
+        this.contractDate = contractDate;
         this.name = name;
         this.email = email;
         this.vehicleSold = vehicleSold;
     }
 
-    public String getContract() {
-        return contract;
+    public String getContractDate() {
+        return contractDate;
     }
 
-    public void setContract(String contract) {
-        this.contract = contract;
+    public void setContractDate(String contractDate) {
+        this.contractDate = contractDate;
     }
 
     public String getName() {

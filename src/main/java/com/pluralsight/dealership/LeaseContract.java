@@ -4,8 +4,8 @@ public class LeaseContract extends Contract{
     private double expectedEndingValue;
     private double leaseFee;
 
-    public LeaseContract(String contract, String name, String email, Vehicle vehicleSold) {
-        super(contract, name, email, vehicleSold);
+    public LeaseContract(String contractDate, String name, String email, Vehicle vehicleSold) {
+        super(contractDate, name, email, vehicleSold);
         expectedEndingValue = vehicleSold.getPrice() * 0.50;
         leaseFee = vehicleSold.getPrice() * 0.07;
     }

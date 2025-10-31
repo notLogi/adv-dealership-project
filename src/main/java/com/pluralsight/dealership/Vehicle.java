@@ -1,5 +1,6 @@
 package com.pluralsight.dealership;
 
+
 public class Vehicle {
     private int vin;
     private int year;
