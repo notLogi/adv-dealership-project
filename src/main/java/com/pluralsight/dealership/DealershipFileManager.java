@@ -1,4 +1,6 @@
-package com.pluralsight;
+package com.pluralsight.dealership;
+
+import com.pluralsight.dealership.Vehicle;
 
 import java.io.*;
 

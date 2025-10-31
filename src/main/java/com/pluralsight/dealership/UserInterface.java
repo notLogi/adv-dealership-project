@@ -1,4 +1,6 @@
-                package com.pluralsight;
+                package com.pluralsight.dealership;
+
+                import com.pluralsight.dealership.Vehicle;
 
                 import java.util.Scanner;
                 import java.util.List;
@@ -26,6 +28,7 @@
                                     7 - List ALL vehicles
                                     8 - Add a vehicle
                                     9 - Remove a vehicle
+                                    0 - Sell/Lease a vehicle
                                     99 - Quit""");
                                 int input = scanner.nextInt();
                                 scanner.nextLine();
