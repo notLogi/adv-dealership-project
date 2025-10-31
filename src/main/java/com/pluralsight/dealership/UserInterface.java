@@ -1,5 +1,6 @@
                 package com.pluralsight.dealership;
 
+                import java.time.LocalDate;
                 import java.util.Scanner;
                 import java.util.List;
 
@@ -40,6 +41,7 @@
                                     case 7 -> processGetAllVehiclesRequest();
                                     case 8 -> processAddVehicleRequest();
                                     case 9 -> processRemoveVehicleRequest();
+                                    case 0 -> processSaleLeaseContract();
                                     case 99 -> didExit = true;
                                     default -> System.out.println("Invalid input");
                                 }
@@ -177,6 +179,54 @@
                             }
                         }
                         System.out.println("No vehicle exist in database.");
+                    }
+                    public void processSaleLeaseContract(){
+                        System.out.println("What vehicle do you want to look at? Enter the VIN.\nEnter 0 if you want to exit");
+                        int vinInput = scanner.nextInt();
+                        if(vinInput == 0) return;
+                        scanner.nextLine();
+                        Vehicle saleLeaseVehicle = dealership.filterVehicleByVin(vinInput);
+                        if(saleLeaseVehicle == null) return;
+                        System.out.println("Do you want to SELL or LEASE a vehicle?\nType S for sale and type L for lease.");
+                        String input = scanner.nextLine();
+                        System.out.println("Enter today's date: YYYYmmdd");
+                        String contractDate = scanner.nextLine();
+                        System.out.println("Enter your name: ");
+                        String name = scanner.nextLine();
+                        System.out.println("Enter your email: ");
+                        String email = scanner.nextLine();
+
+                        if(!input.isEmpty() && !contractDate.isEmpty() && !name.isEmpty() && !email.isEmpty()){
+                            ContractDataManager contractDM = new ContractDataManager();
+                            if(input.equalsIgnoreCase("S")){
+                                System.out.println("Do you want to finance? Type Y. Anything else typed will be defaulted to NO");
+                                String financeInput = scanner.nextLine();
+                                boolean financeOption = false;
+                                if(financeInput.equalsIgnoreCase("Y")){
+                                    financeOption = true;
+                                    System.out.println("You selected Yes");
+                                }
+                                else{
+                                    System.out.println("You selected No");
+                                }
+                                contractDM.saveContract(new SalesContract(contractDate, name, email, saleLeaseVehicle, financeOption));
+                                dealership.removeVehicle(saleLeaseVehicle);
+                                System.out.println("Successfully sold");
+                                return;
+                            }
+                            else if(input.equalsIgnoreCase("L")){
+                                LocalDate yearNow = LocalDate.now();
+                                if(yearNow.getYear() - saleLeaseVehicle.getYear() > 3){
+                                    System.out.println("You cannot lease a car that is older than 3 years old.");
+                                    return;
+                                }
+                                contractDM.saveContract(new LeaseContract(contractDate, name, email, saleLeaseVehicle));
+                                dealership.removeVehicle(saleLeaseVehicle);
+                                System.out.println("Successfully leased");
+                                return;
+                            }
+                        }
+                        System.out.println("You did not enter all required information");
                     }
 
                     private void displayVehicles(List<Vehicle> vehicleList){

@@ -56,6 +56,16 @@ public class Dealership {
         return filteredList.isEmpty() ? new ArrayList<>() : filteredList;
     }
 
+    public Vehicle filterVehicleByVin(int vin){
+        for(Vehicle vehicle : inventory){
+            if(vin == vehicle.getVin()){
+                return vehicle;
+            }
+        }
+        System.out.println("No vehicles matched your vin");
+        return null;
+    }
+
     public List<Vehicle> getAllVehicles(){
         return inventory;
     }

@@ -6,8 +6,8 @@ public class SalesContract extends Contract{
     private double processingFee;
     private boolean financeOption;
 
-    public SalesContract(String contract, String name, String email, Vehicle vehicleSold, boolean financeOption) {
-        super(contract, name, email, vehicleSold);
+    public SalesContract(String contractDate, String name, String email, Vehicle vehicleSold, boolean financeOption) {
+        super(contractDate, name, email, vehicleSold);
         salesTaxAmount = 0.05;
         recordingFee = 100.00;
         if(getVehicleSold().getPrice() > 10000){
